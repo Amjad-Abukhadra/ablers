@@ -9,25 +9,39 @@
     --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
     --font-hand: "Patrick Hand", cursive;
 
-    /* Ablers Playful Brand Palette (Navy, Red, Yellow) */
-    --color-brand-50: #f4f6f8;
-    --color-brand-100: #e2e8f0;
-    --color-brand-200: #cbd5e1;
-    --color-brand-300: #94a3b8;
-    --color-brand-400: #64748b;
-    --color-brand-500: #475569;
-    --color-brand-600: #334155;
-    --color-brand-700: #1e293b;
-    --color-brand-800: #0f172a;
-    --color-brand-900: #1a2a40; /* Logo outline color */
-    --color-brand-950: #0c1222;
+    /* Ablers Vibrant Brand Palette (Based on Kid's Drawing) */
+    --color-brand-50: #f8fafc;
+    --color-brand-100: #f1f5f9;
+    --color-brand-200: #e2e8f0;
+    --color-brand-300: #cbd5e1;
+    --color-brand-400: #94a3b8;
+    --color-brand-500: #64748b;
+    --color-brand-600: #475569;
+    --color-brand-700: #334155;
+    --color-brand-800: #1e293b;
+    --color-brand-900: #0f172a; /* Slate 900 - Body Color */
+    --color-brand-950: #020617;
 
-    --color-accent-400: #f87171;
-    --color-accent-500: #ef4444;
-    --color-accent-600: #dc2626; /* Shirt Red */
+    /* Primary Drawing Colors */
+    --color-kid-red: #ef4444;    /* T-shirt */
+    --color-kid-yellow: #facc15; /* Pants */
+    --color-kid-green: #22c55e;  /* Pencil */
+    --color-kid-slate: #0f172a;  /* Body */
 
-    --color-warm-50: #fefce8;
-    --color-warm-100: #fef9c3;
-    --color-warm-400: #facc15;
-    --color-warm-500: #eab308; /* Shorts Yellow */
+    /* Map to general accents for consistency */
+    --color-accent-500: var(--color-kid-red);
+    --color-warm-500: var(--color-kid-yellow);
+    --color-success-500: var(--color-kid-green);
+
+    /* Hand-drawn shadows & borders */
+    --shadow-drawn: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+    --shadow-drawn-hover: 6px 6px 0px 0px rgba(15, 23, 42, 1);
+}
+body, button, input, textarea, select, a {
+    cursor: url('/logo/cursorr.png') 15 14, auto;
+}
+
+/* Keep cursor on focus for text fields */
+input:focus, textarea:focus {
+    cursor: url('/logo/cursorr.png') 15 14, auto;
 }

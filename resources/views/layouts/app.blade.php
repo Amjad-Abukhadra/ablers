@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
-        rel="stylesheet">
+        rel="stylesheet">    <link rel="stylesheet" href="{{ asset('cursor.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -23,16 +23,7 @@
 
                 {{-- Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group">
-                    @if(file_exists(public_path('images/logo.png')) || file_exists(public_path('images/logo.jpg')))
-                        <img src="{{ file_exists(public_path('images/logo.png')) ? asset('images/logo.png') : asset('images/logo.jpg') }}"
-                            alt="Ablers Logo" class="h-10 w-auto object-contain">
-                    @else
-                        <div
-                            class="w-9 h-9 rounded-xl bg-accent-500 flex items-center justify-center shadow-md group-hover:shadow-brand-300 transition-shadow">
-                            <span class="text-white font-bold text-sm"
-                                style="font-family: 'Patrick Hand', cursive;">A</span>
-                        </div>
-                    @endif
+                    <img src="{{ asset('logo/logo0.jpeg') }}" alt="Ablers Logo" class="h-16 w-auto">
                     <span class="text-3xl text-brand-900 leading-none pt-1"
                         style="font-family: 'Patrick Hand', cursive;">Ablers</span>
                 </a>
@@ -107,21 +98,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-2 flex-col md:flex-row">
-                    @if(file_exists(public_path('images/logo.png')) || file_exists(public_path('images/logo.jpg')))
-                        <img src="{{ file_exists(public_path('images/logo.png')) ? asset('images/logo.png') : asset('images/logo.jpg') }}"
-                            alt="Ablers Logo" class="h-12 w-auto object-contain filter brightness-0 invert">
-                    @else
-                        <div class="w-8 h-8 rounded-xl bg-accent-500 flex items-center justify-center">
-                            <span class="text-white font-bold text-xs"
-                                style="font-family: 'Patrick Hand', cursive;">A</span>
-                        </div>
-                    @endif
+                    <img src="{{ asset('logo/logo0.jpeg') }}" alt="Ablers Logo"
+                        class="h-12 w-auto object-contain">
                     <span class="text-3xl text-white leading-none pt-1"
                         style="font-family: 'Patrick Hand', cursive;">Ablers</span>
                 </div>
                 <p class="text-brand-400 text-sm text-center">Celebrating art created by people with special needs.
                     Every purchase supports an artist.</p>
-                <a href="{{ route('admin.login') }}"
+                <a 
                     class="text-brand-600 hover:text-brand-400 text-xs transition-colors">Admin</a>
             </div>
             <div class="border-t border-brand-900 mt-8 pt-6 text-center text-brand-600 text-xs">

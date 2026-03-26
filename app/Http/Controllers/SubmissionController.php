@@ -22,7 +22,33 @@ class SubmissionController extends Controller
             'description' => 'nullable|string|max:2000',
         ]);
 
-        $path = $request->file('image')->store('artworks', 'public');
+        if (!$request->hasFile('image')) {
+            return back()->withErrors(['image' => 'No file was uploaded.']);
+        }
+
+        $file = $request->file('image');
+        $pathname = $file->getPathname();
+        $realpath = $file->getRealPath();
+        $errorCode = $file->getError();
+        $isValid = $file->isValid();
+
+        \Log::debug("Artwork Upload Debug:", [
+            'isValid' => $isValid,
+            'errorCode' => $errorCode,
+            'pathname' => $pathname,
+            'realpath' => $realpath,
+            'clientName' => $file->getClientOriginalName(),
+        ]);
+
+        if (!$isValid) {
+            return back()->withErrors(['image' => 'Upload failed (Code: ' . $errorCode . '): ' . $file->getErrorMessage()]);
+        }
+
+        if (empty($realpath)) {
+            return back()->withErrors(['image' => 'Upload error: temporary real path is empty. Pathname: ' . $pathname]);
+        }
+
+        $path = $file->store('artworks', 'public');
 
         Artwork::create([
             'creator_name' => $validated['creator_name'],

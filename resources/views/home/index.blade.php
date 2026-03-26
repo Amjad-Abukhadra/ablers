@@ -3,31 +3,31 @@
 @section('content')
 
     {{-- Hero --}}
-    <section
-        class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-950 text-white py-24 px-4">
-        <div class="absolute inset-0 opacity-20"
-            style="background-image: radial-gradient(circle at 25% 40%, #facc15 0%, transparent 50%), radial-gradient(circle at 75% 60%, #ef4444 0%, transparent 50%)">
+    <section class="relative overflow-hidden bg-kid-yellow/10 py-24 px-4 border-b-4 border-kid-slate">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-10 left-10 w-24 h-24 border-4 border-kid-red rounded-full"></div>
+            <div class="absolute bottom-10 right-10 w-32 h-32 border-4 border-kid-green rounded-lg rotate-12"></div>
+            <div class="absolute top-1/2 left-1/4 w-16 h-16 border-4 border-kid-slate opacity-20 rotate-45"></div>
         </div>
         <div class="relative max-w-4xl mx-auto text-center">
-            <div
-                class="inline-flex items-center gap-2 bg-brand-700/50 border border-brand-600 rounded-full px-4 py-1.5 text-brand-200 text-sm font-medium mb-6">
-                <span class="w-2 h-2 bg-accent-400 rounded-full animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 bg-white border-2 border-kid-slate rounded-full px-4 py-1.5 text-kid-slate text-sm font-bold mb-6 shadow-drawn">
+                <span class="w-2 h-2 bg-kid-green rounded-full animate-pulse"></span>
                 Art with Purpose
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
-                Every piece tells<br><span class="text-brand-300">a unique story.</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-hand font-bold tracking-tight leading-tight mb-5 text-kid-slate">
+                Every piece tells<br><span class="text-kid-red">a unique story.</span>
             </h1>
-            <p class="text-brand-200 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p class="text-kid-slate/80 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
                 Browse and shop artwork created by individuals with special needs. Each purchase directly supports an artist
                 and their family.
             </p>
-            <div class="flex flex-wrap justify-center gap-4">
+            <div class="flex flex-wrap justify-center gap-6">
                 <a href="#gallery"
-                    class="px-8 py-3.5 bg-accent-500 text-white font-bold rounded-2xl hover:bg-accent-600 transition-colors shadow-lg">
+                    class="px-8 py-3.5 bg-kid-red text-white font-bold rounded-2xl border-2 border-kid-slate shadow-drawn hover:shadow-drawn-hover transition-all">
                     Browse Gallery
                 </a>
                 <a href="{{ route('submit.create') }}"
-                    class="px-8 py-3.5 bg-warm-500 text-brand-900 font-bold rounded-2xl hover:bg-warm-400 transition-colors shadow-lg">
+                    class="px-8 py-3.5 bg-kid-green text-white font-bold rounded-2xl border-2 border-kid-slate shadow-drawn hover:shadow-drawn-hover transition-all">
                     Submit Artwork
                 </a>
             </div>
@@ -78,7 +78,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach($artworks as $artwork)
                     <div
-                        class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1">
+                        class="group bg-white rounded-3xl overflow-hidden shadow-drawn hover:shadow-drawn-hover border-4 border-kid-slate transition-all duration-300 hover:-translate-y-1">
                         {{-- Artwork Image --}}
                         <div class="relative overflow-hidden aspect-square bg-brand-50">
                             @if(file_exists(storage_path('app/public/' . $artwork->image_path)))
@@ -139,21 +139,14 @@
         @endif
     </section>
 
-    {{-- CTA --}}
     <section
-        class="bg-brand-900 text-white mx-4 sm:mx-8 lg:mx-auto lg:max-w-7xl rounded-3xl mb-16 px-8 py-16 text-center relative overflow-hidden">
-        <div
-            class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-warm-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50">
-        </div>
-        <div
-            class="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-accent-500 rounded-full mix-blend-multiply filter blur-2xl opacity-50">
-        </div>
+        class="bg-white text-kid-slate mx-4 sm:mx-8 lg:mx-auto lg:max-w-7xl rounded-3xl mb-16 px-8 py-16 text-center relative overflow-hidden border-4 border-kid-slate shadow-drawn">
         <div class="relative z-10">
-            <h2 class="text-3xl sm:text-4xl font-hand mb-3 text-warm-400">Know an artist?</h2>
-            <p class="text-brand-200 mb-8 max-w-md mx-auto">Help us showcase their work and give them the recognition they
+            <h2 class="text-3xl sm:text-5xl font-hand font-bold mb-3 text-kid-red">Know an artist?</h2>
+            <p class="text-kid-slate/80 mb-8 max-w-md mx-auto font-medium">Help us showcase their work and give them the recognition they
                 deserve.</p>
             <a href="{{ route('submit.create') }}"
-                class="inline-block px-8 py-3.5 bg-accent-500 text-white font-bold rounded-2xl hover:bg-accent-600 transition-colors shadow-lg">
+                class="inline-block px-8 py-3.5 bg-kid-yellow text-kid-slate font-bold rounded-2xl border-2 border-kid-slate shadow-drawn hover:shadow-drawn-hover transition-all">
                 Submit Their Artwork
             </a>
         </div>
