@@ -5,7 +5,7 @@
 
     <div class="max-w-xl">
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
-            <form method="POST" action="{{ route('admin.products.store') }}" class="space-y-6">
+            <form method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
                 <div>
@@ -54,6 +54,21 @@
                     <textarea id="description" name="description" rows="3" placeholder="Optional product description…"
                         class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition resize-none">{{ old('description') }}</textarea>
                     @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5" for="images">Product Images</label>
+                    <input type="file" id="images" name="images[]" multiple accept="image/*"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition text-gray-800">
+                    <p class="text-xs text-gray-500 mt-1">You can select multiple images to showcase this product.</p>
+                    @error('images.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="featured" name="featured" value="1" {{ old('featured') ? 'checked' : '' }} class="h-4 w-4 text-brand-600 border-gray-300 rounded focus:ring-brand-500">
+                    <label for="featured" class="ml-2 block text-sm text-gray-900">
+                        Feature this product on homepage
+                    </label>
                 </div>
 
                 <div class="flex gap-3">

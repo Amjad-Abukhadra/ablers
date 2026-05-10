@@ -54,6 +54,62 @@
         </div>
     </div>
 
+    {{-- Featured Products --}}
+    @if(isset($featuredProducts) && $featuredProducts->isNotEmpty())
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-gray-50/50">
+        <div class="flex items-end justify-between mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900">Featured Products</h2>
+                <p class="text-gray-500 mt-1">Check out some of our most loved items.</p>
+            </div>
+            <a href="{{ route('products.index') }}" class="text-brand-600 font-semibold hover:text-brand-700">View All</a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            @foreach($featuredProducts as $product)
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-drawn hover:shadow-drawn-hover border-4 border-kid-slate transition-all duration-300 hover:-translate-y-1 flex flex-col relative">
+                    <a href="{{ route('products.show', $product) }}" class="block aspect-square bg-brand-50 p-6 flex items-center justify-center relative overflow-hidden group-hover:bg-brand-100 transition-colors">
+                        @if($product->images && count($product->images) > 0)
+                            <img src="{{ Storage::url($product->images[0]) }}" alt="{{ $product->artwork->title }}"
+                                class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500 z-10 relative drop-shadow-md">
+                        @elseif($product->artwork->image_path)
+                            <img src="{{ Storage::url($product->artwork->image_path) }}" alt="{{ $product->artwork->title }}"
+                                class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500 z-10 relative drop-shadow-md">
+                        @else
+                            <div class="text-gray-400">No Image</div>
+                        @endif
+                    </a>
+                    
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="text-xs font-bold text-kid-red mb-1 uppercase tracking-wider">
+                            {{ str_replace('_', ' ', $product->type) }}
+                        </div>
+                        <h3 class="text-xl font-bold text-kid-slate mb-1 leading-tight line-clamp-1">
+                            <a href="{{ route('products.show', $product) }}" class="hover:text-kid-green transition-colors">
+                                {{ $product->artwork->title }}
+                            </a>
+                        </h3>
+                        <p class="text-sm text-kid-slate/70 mb-4 font-medium">by {{ $product->artwork->creator_name }}</p>
+                        
+                        <div class="mt-auto flex items-center justify-between pt-4 border-t-2 border-kid-slate/10">
+                            <span class="text-2xl font-bold text-kid-slate">${{ number_format($product->price, 2) }}</span>
+                            <form action="{{ route('cart.add') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                <button type="submit" class="p-2.5 bg-kid-slate text-white rounded-xl hover:bg-kid-green border-2 border-kid-slate hover:-translate-y-1 transition-all active:translate-y-0" title="Add to Cart">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
+    @endif
+
     {{-- Gallery --}}
     <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div class="flex items-end justify-between mb-10">

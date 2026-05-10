@@ -35,6 +35,19 @@ class AdminProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Product created successfully.');
     }
 
+    public function update(Request $request, Product $product)
+    {
+        $validated = $request->validate([
+            'type'        => 'required|in:tshirt,hoodie,mug,phone_case',
+            'price'       => 'required|numeric|min:0',
+            'description' => 'nullable|string|max:1000',
+        ]);
+
+        $product->update($validated);
+
+        return redirect()->route('admin.products.index')->with('success', 'Product updated successfully.');
+    }
+
     public function destroy(Product $product)
     {
         $product->delete();

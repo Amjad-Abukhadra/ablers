@@ -8,9 +8,15 @@ use Illuminate\Http\Request;
 
 class AdminOrderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $orders = Order::with('items.product.artwork')->latest()->paginate(20);
+        $query = Order::with('items.product.artwork')->latest();
+
+        if ($request->has('status') && in_array($request->status, ['pending', 'processing', 'completed', 'cancelled'])) {
+            $query->where('status', $request->status);
+        }
+
+        $orders = $query->paginate(20)->withQueryString();
         return view('admin.orders.index', compact('orders'));
     }
 

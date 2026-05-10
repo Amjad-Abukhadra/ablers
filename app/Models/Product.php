@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
-    protected $fillable = ['artwork_id', 'type', 'price', 'description'];
+    protected $fillable = ['artwork_id', 'type', 'price', 'description', 'featured', 'images'];
 
     protected $casts = [
         'price' => 'decimal:2',
+        'featured' => 'boolean',
+        'images' => 'array',
     ];
 
     public function artwork(): BelongsTo
