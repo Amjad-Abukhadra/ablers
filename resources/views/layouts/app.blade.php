@@ -7,6 +7,9 @@
     <meta name="description"
         content="Ablers – Celebrate artwork created by people with special needs. Shop unique T-shirts, hoodies, and more.">
     <title>@yield('title', 'Ablers – Art with Purpose')</title>
+    <link rel="apple-touch-icon" href="{{ asset('logo/logo0.jpeg') }}">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('logo/fav.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo/fav.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
@@ -20,11 +23,11 @@
     {{-- Navigation --}}
     <nav class="bg-white/80 backdrop-blur-md border-b border-brand-100 sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
+            <div class="flex items-center justify-between h-20">
 
                 {{-- Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2 group">
-                    <img src="{{ asset('logo/logo0.jpeg') }}" alt="Ablers Logo" class="h-16 w-auto">
+                    <img src="{{ asset('logo/logo00.png') }}" alt="Ablers Logo" class="h-16 w-auto">
                     <span class="text-3xl text-brand-900 leading-none pt-1"
                         style="font-family: 'Patrick Hand', cursive;">Ablers</span>
                 </a>

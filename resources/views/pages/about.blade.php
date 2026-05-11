@@ -194,16 +194,22 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="rounded-3xl border-4 border-kid-slate overflow-hidden shadow-drawn bg-black">
-                    <video controls class="w-full aspect-video object-cover" preload="metadata">
+                    <video controls class="w-full aspect-[9/16] object-cover" preload="metadata">
                         <source src="{{ asset('about-media/video-1.mp4') }}" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
                 <div class="rounded-3xl border-4 border-kid-slate overflow-hidden shadow-drawn bg-black">
-                    <video controls class="w-full aspect-video object-cover" preload="metadata">
+                    <video controls class="w-full aspect-[9/16] object-cover" preload="metadata">
                         <source src="{{ asset('about-media/video-2.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="rounded-3xl border-4 border-kid-slate overflow-hidden shadow-drawn bg-black">
+                    <video controls class="w-full aspect-[9/16] object-cover" preload="metadata">
+                        <source src="{{ asset('about-media/video-3.mp4') }}" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>

@@ -169,7 +169,7 @@
                             <label for="image"
                                 class="flex flex-col items-center justify-center w-full h-56 border-3 border-dashed border-gray-300 rounded-2xl cursor-pointer hover:border-kid-yellow hover:bg-yellow-50 transition-all relative overflow-hidden group">
                                 <img x-show="preview" :src="preview"
-                                    class="absolute inset-0 w-full h-full object-cover rounded-2xl opacity-85 group-hover:opacity-100 transition"
+                                    class="absolute inset-0 w-full h-full object-contain rounded-2xl opacity-85 group-hover:opacity-100 transition"
                                     alt="Preview">
                                 <div x-show="!preview" class="text-center z-10">
                                     <div class="flex justify-center mb-3">

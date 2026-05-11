@@ -35,7 +35,7 @@
                         @if($event->image)
                             <div class="relative overflow-hidden">
                                 <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->name }}"
-                                    class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                                    class="w-full h-56 object-contain group-hover:scale-105 transition-transform duration-500">
                                 {{-- Date Badge --}}
                                 <div
                                     class="absolute top-4 right-4 bg-kid-red text-white font-bold px-4 py-2 rounded-xl border-2 border-kid-slate shadow-sm rotate-3 text-center leading-tight">

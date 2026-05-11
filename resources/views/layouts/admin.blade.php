@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin') – Ablers</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('logo/fav.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo/fav.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
@@ -43,7 +45,7 @@
                 @foreach($navItems as $item)
                     <a href="{{ route($item['route']) }}"
                         class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors
-                              {{ request()->routeIs($item['route']) ? 'bg-brand-700 text-white' : 'text-brand-300 hover:bg-brand-800 hover:text-white' }}">
+                                              {{ request()->routeIs($item['route']) ? 'bg-brand-700 text-white' : 'text-brand-300 hover:bg-brand-800 hover:text-white' }}">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
                                 d="{{ $item['icon'] }}" />
