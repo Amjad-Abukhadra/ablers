@@ -82,7 +82,11 @@
             x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
             x-transition:leave-end="opacity-0 -translate-y-2"
             class="md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2">
-            <a href="{{ route('home') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Gallery</a>
+            <a href="{{ route('home') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Home</a>
+            <a href="{{ route('products.index') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Products</a>
+            <a href="{{ route('events.index') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Events</a>
+            <a href="{{ route('about') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">About</a>
+            <a href="{{ route('contact') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Contact</a>
             <a href="{{ route('submit.create') }}"
                 class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Submit Artwork</a>
         </div>
