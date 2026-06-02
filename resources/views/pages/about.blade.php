@@ -22,165 +22,70 @@
     </section>
 
     {{-- Mission Section --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center gap-6">
-
-            {{-- Image --}}
-            <div class="relative">
-                <div class="rounded-3xl border-4 border-kid-slate shadow-drawn overflow-hidden">
-                    <img src="{{ asset('about-media/team-photo.jpg') }}"
-                        alt="Ablers community members wearing custom artwork t-shirts" class="w-full h-auto object-cover">
-                </div>
-
+    <section class="py-20 bg-warm-50 relative overflow-hidden border-y-4 border-kid-slate">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-kid-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-kid-red/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-kid-slate font-hand mb-4">Why We Exist</h2>
+                <div class="w-24 h-1.5 bg-kid-green mx-auto rounded-full"></div>
             </div>
 
-            {{-- Text --}}
-            <div>
-                <div
-                    class="inline-block relative -bottom-6 -right-4 md:-right-6 bg-kid-yellow text-kid-slate font-bold px-5 py-3 rounded-2xl border-4 border-kid-slate shadow-drawn rotate-3 text-sm">
-                    🎨 Art with Purpose
-                </div>
-                <h2 class="text-4xl font-extrabold text-kid-slate font-hand mb-6 leading-tight mt-8">
-                    Empowering Artists,<br>One Design at a Time
-                </h2>
-                <div class="space-y-4 text-kid-slate/80 font-medium leading-relaxed text-xl">
-                    <p>
-                        Ablers was born from a simple idea: every person's creativity deserves to be seen, celebrated,
-                        and shared with the world. We partner with individuals with special needs and
-                        their families to collect original artwork and bring it to life on premium products.
-                    </p>
-                    <p>
-                        From hand-drawn illustrations to bold, colorful paintings — every design tells a unique story.
-                        When you wear an Ablers product, you're not just wearing a t-shirt — you're carrying a message
-                        of
-                        inclusion, talent, and heart.
-                    </p>
-                    <p>
-                        We work closely with <strong>Belladonna</strong> (@belladonna.jor) to source, print, and
-                        deliver
-                        the highest quality merchandise, ensuring that each artist's vision is honored.
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                {{-- Mission Card --}}
+                <div class="bg-white rounded-3xl border-4 border-kid-slate shadow-drawn p-10 lg:p-12 hover:-translate-y-2 hover:rotate-1 transition-all duration-300 group">
+                    <div class="w-20 h-20 bg-kid-red/10 rounded-2xl flex items-center justify-center mb-8 border-4 border-kid-slate group-hover:scale-110 group-hover:-rotate-3 transition-transform shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
+                        <svg class="w-10 h-10 text-kid-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-kid-slate font-hand mb-4">Our Mission</h3>
+                    <p class="text-kid-slate/80 font-medium text-lg leading-relaxed">
+                        To provide a dedicated platform where the remarkable talents of individuals with special needs are recognized, celebrated, and transformed into tangible support. We believe that art knows no boundaries and every creative mind deserves a spotlight.
                     </p>
                 </div>
-                {{-- Floating Badge --}}
 
+                {{-- Vision Card --}}
+                <div class="bg-white rounded-3xl border-4 border-kid-slate shadow-drawn p-10 lg:p-12 hover:-translate-y-2 hover:-rotate-1 transition-all duration-300 group md:mt-10">
+                    <div class="w-20 h-20 bg-kid-yellow/10 rounded-2xl flex items-center justify-center mb-8 border-4 border-kid-slate group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
+                        <svg class="w-10 h-10 text-kid-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-kid-slate font-hand mb-4">Our Vision</h3>
+                    <p class="text-kid-slate/80 font-medium text-lg leading-relaxed">
+                        A world where inclusion is not just a buzzword, but a lived reality. We envision a society that universally embraces neurodiversity and proudly wears the incredible artwork created by artists from all walks of life.
+                    </p>
+                </div>
             </div>
-
-        </div>
-    </section>
-
-    {{-- How It Works --}}
-    <section class="bg-warm-50 py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-14">
-                <span
-                    class="inline-block px-4 py-1.5 bg-kid-red/10 text-kid-red font-bold text-xs uppercase tracking-wider rounded-full mb-4">How
-                    It Works</span>
-                <h2 class="text-4xl font-extrabold text-kid-slate font-hand mb-10">From Artwork to Your Wardrobe</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {{-- Step 1 --}}
-                <div
-                    class="bg-white rounded-3xl border-4 border-kid-slate shadow-drawn p-8 text-center hover:-translate-y-1 transition-transform">
-                    <div
-                        class="w-16 h-16 bg-kid-green/15 rounded-2xl flex items-center justify-center mx-auto mb-6 border-2 border-kid-slate">
-                        <svg class="w-8 h-8 text-kid-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                        </svg>
+            
+            {{-- Core Values --}}
+            <div class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white rounded-3xl border-2 border-kid-slate/20 hover:border-kid-green hover:shadow-drawn transition-all duration-300">
+                    <div class="w-14 h-14 bg-kid-green/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                        <svg class="w-7 h-7 text-kid-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" /></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-kid-slate font-hand mb-3">1. Artists Create</h3>
-                    <p class="text-kid-slate/70 font-medium text-sm">
-                        Talented individuals with special needs create original artwork — paintings, drawings, and
-                        illustrations full of imagination.
-                    </p>
+                    <h4 class="text-2xl font-bold text-kid-slate font-hand mb-2">Empowerment</h4>
+                    <p class="text-kid-slate/70 font-medium text-sm leading-relaxed">Giving artists the confidence and platform they deserve.</p>
                 </div>
-
-                {{-- Step 2 --}}
-                <div
-                    class="bg-white rounded-3xl border-4 border-kid-slate shadow-drawn p-8 text-center hover:-translate-y-1 transition-transform">
-                    <div
-                        class="w-16 h-16 bg-kid-yellow/15 rounded-2xl flex items-center justify-center mx-auto mb-6 border-2 border-kid-slate">
-                        <svg class="w-8 h-8 text-kid-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
+                <div class="text-center p-8 bg-white rounded-3xl border-2 border-kid-slate/20 hover:border-kid-yellow hover:shadow-drawn transition-all duration-300 md:-translate-y-4">
+                    <div class="w-14 h-14 bg-kid-yellow/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                        <svg class="w-7 h-7 text-kid-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-kid-slate font-hand mb-3">2. We Print</h3>
-                    <p class="text-kid-slate/70 font-medium text-sm">
-                        We carefully select the best artwork and print it on high-quality t-shirts, hoodies, mugs, and
-                        phone cases using premium materials.
-                    </p>
+                    <h4 class="text-2xl font-bold text-kid-slate font-hand mb-2">Inclusion</h4>
+                    <p class="text-kid-slate/70 font-medium text-sm leading-relaxed">Building a community where everyone belongs.</p>
                 </div>
-
-                {{-- Step 3 --}}
-                <div
-                    class="bg-white rounded-3xl border-4 border-kid-slate shadow-drawn p-8 text-center hover:-translate-y-1 transition-transform">
-                    <div
-                        class="w-16 h-16 bg-kid-red/15 rounded-2xl flex items-center justify-center mx-auto mb-6 border-2 border-kid-slate">
-                        <svg class="w-8 h-8 text-kid-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
+                <div class="text-center p-8 bg-white rounded-3xl border-2 border-kid-slate/20 hover:border-kid-red hover:shadow-drawn transition-all duration-300">
+                    <div class="w-14 h-14 bg-kid-red/10 rounded-xl flex items-center justify-center mx-auto mb-5">
+                        <svg class="w-7 h-7 text-kid-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-kid-slate font-hand mb-3">3. You Support</h3>
-                    <p class="text-kid-slate/70 font-medium text-sm">
-                        Every purchase supports the artists and spreads awareness. You get a unique, one-of-a-kind
-                        product and the artists get the recognition they deserve.
-                    </p>
+                    <h4 class="text-2xl font-bold text-kid-slate font-hand mb-2">Creativity</h4>
+                    <p class="text-kid-slate/70 font-medium text-sm leading-relaxed">Celebrating the unique and beautiful ways we express ourselves.</p>
                 </div>
             </div>
         </div>
     </section>
-
-    {{-- Product Showcase + Video --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-
-            {{-- Text --}}
-            <div>
-                <div
-                    class="inline-block bg-kid-red text-kid-slate font-bold px-5 py-3 rounded-2xl border-4 border-kid-slate shadow-drawn -rotate-3 text-sm">
-                    ✨ Premium Quality
-                </div>
-                <h2 class="text-4xl font-extrabold text-kid-slate font-hand mb-6 leading-tight mt-8">
-                    Wearable Art,<br>Handpicked with Love
-                </h2>
-                <div class="space-y-4 text-kid-slate/80 font-medium leading-relaxed text-xl">
-                    <p>
-                        Every Ablers product is printed on premium-quality clothing sourced and manufactured by
-                        <strong>Belladonna</strong>. We ensure that the artwork is faithfully reproduced with vibrant
-                        colors and lasting print quality.
-                    </p>
-                    <p>
-                        Our collection includes t-shirts, hoodies, mugs, and phone cases
-                    <p>— each featuring a unique
-                        design</p> created by a talented artist with special needs. No two designs are alike.
-                    </p>
-                </div>
-                <div class="mt-8 flex flex-wrap gap-4">
-                    <a href="{{ route('products.index') }}"
-                        class="px-8 py-3 bg-kid-green text-white font-bold rounded-2xl border-4 border-kid-slate shadow-drawn hover:shadow-drawn-hover hover:-translate-y-1 transition-all">
-                        Shop Now
-                    </a>
-                    <a href="{{ route('submit.create') }}"
-                        class="px-8 py-3 bg-white text-kid-slate font-bold rounded-2xl border-4 border-kid-slate shadow-drawn hover:shadow-drawn-hover hover:-translate-y-1 transition-all">
-                        Submit Artwork
-                    </a>
-                </div>
-            </div>
-
-            {{-- Product Image --}}
-            <div class="relative">
-                <div class="rounded-3xl border-4 border-kid-slate shadow-drawn overflow-hidden">
-                    <img src="{{ asset('about-media/product-closeup.jpg') }}"
-                        alt="Close-up of an Ablers t-shirt with original artwork print" class="w-full h-auto object-cover">
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     {{-- Videos Section --}}
     <section class="bg-brand-950 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

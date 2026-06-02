@@ -16,6 +16,46 @@
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('cursor.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0f172a; /* brand-900 */
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            transform: scaleX(1);
+        }
+        .nav-link.active {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        
+        .mobile-link {
+            transition: all 0.3s ease;
+        }
+        .mobile-link:hover {
+            background-color: #f1f5f9; /* brand-100 */
+            transform: translateX(4px);
+            color: #0f172a;
+        }
+        .mobile-link.active {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            border-left: 4px solid #0f172a;
+        }
+    </style>
 </head>
 
 <body class="bg-warm-50 text-gray-800 font-sans antialiased" x-data>
@@ -34,18 +74,16 @@
 
                 {{-- Desktop Menu --}}
                 <div class="hidden md:flex items-center gap-8">
-                    <a href="{{ route('home') }}"
-                        class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Home</a>
                     <a href="{{ route('products.index') }}"
-                        class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Products</a>
+                        class="nav-link text-gray-600 hover:text-brand-900 font-medium transition-colors {{ request()->routeIs('products.*') ? 'active' : '' }}">Products</a>
                     <a href="{{ route('events.index') }}"
-                        class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Events</a>
-                    <a href="{{ route('about') }}"
-                        class="text-gray-600 hover:text-brand-600 font-medium transition-colors">About</a>
-                    <a href="{{ route('contact') }}"
-                        class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Contact</a>
+                        class="nav-link text-gray-600 hover:text-brand-900 font-medium transition-colors {{ request()->routeIs('events.*') ? 'active' : '' }}">Events</a>
                     <a href="{{ route('submit.create') }}"
-                        class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Submit Artwork</a>
+                        class="nav-link text-gray-600 hover:text-brand-900 font-medium transition-colors {{ request()->routeIs('submit.*') ? 'active' : '' }}">Submit Artwork</a>
+                    <a href="{{ route('about') }}"
+                        class="nav-link text-gray-600 hover:text-brand-900 font-medium transition-colors {{ request()->routeIs('about') ? 'active' : '' }}">About</a>
+                    <a href="{{ route('contact') }}"
+                        class="nav-link text-gray-600 hover:text-brand-900 font-medium transition-colors {{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
                 </div>
 
                 {{-- Cart & Actions --}}
@@ -82,13 +120,16 @@
             x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
             x-transition:leave-end="opacity-0 -translate-y-2"
             class="md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-2">
-            <a href="{{ route('home') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Home</a>
-            <a href="{{ route('products.index') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Products</a>
-            <a href="{{ route('events.index') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Events</a>
-            <a href="{{ route('about') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">About</a>
-            <a href="{{ route('contact') }}" class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Contact</a>
-            <a href="{{ route('submit.create') }}"
-                class="block py-2 text-gray-700 hover:text-brand-600 font-medium">Submit Artwork</a>
+            <a href="{{ route('products.index') }}" 
+                class="mobile-link block px-4 py-2 rounded-xl text-gray-700 font-medium {{ request()->routeIs('products.*') ? 'active' : '' }}">Products</a>
+            <a href="{{ route('events.index') }}" 
+                class="mobile-link block px-4 py-2 rounded-xl text-gray-700 font-medium {{ request()->routeIs('events.*') ? 'active' : '' }}">Events</a>
+            <a href="{{ route('submit.create') }}" 
+                class="mobile-link block px-4 py-2 rounded-xl text-gray-700 font-medium {{ request()->routeIs('submit.*') ? 'active' : '' }}">Submit Artwork</a>
+            <a href="{{ route('about') }}" 
+                class="mobile-link block px-4 py-2 rounded-xl text-gray-700 font-medium {{ request()->routeIs('about') ? 'active' : '' }}">About</a>
+            <a href="{{ route('contact') }}" 
+                class="mobile-link block px-4 py-2 rounded-xl text-gray-700 font-medium {{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
         </div>
     </nav>
 
