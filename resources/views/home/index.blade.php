@@ -312,7 +312,7 @@
         <div class="flex items-end justify-between mb-10 scroll-animate">
             <div>
                 <h2 class="text-3xl font-bold text-gray-900">Art Gallery</h2>
-                <p class="text-gray-500 mt-1">Each artwork can be printed on quality products.</p>
+                <p class="text-gray-500 mt-1">Meet the artists behind every piece.</p>
             </div>
         </div>
 
@@ -350,40 +350,10 @@
 
                         {{-- Info --}}
                         <div class="p-5">
-                            <div class="mb-3">
-                                <p class="text-xs font-semibold text-brand-500 uppercase tracking-widest mb-1">By
-                                    {{ $artwork->creator_name }}
-                                </p>
-                                @if($artwork->description)
-                                    <p class="text-gray-600 text-sm leading-relaxed line-clamp-2">{{ $artwork->description }}</p>
-                                @endif
-                            </div>
-
-                            {{-- Products --}}
-                            @if($artwork->products->count() > 0)
-                                <div class="space-y-2 mt-4">
-                                    @foreach($artwork->products as $product)
-                                        <div class="flex items-center justify-between bg-gray-50 rounded-xl px-3 py-2">
-                                            <div class="flex items-center gap-2">
-                                                <span class="text-xs font-medium text-gray-600">{{ $product->type_label }}</span>
-                                            </div>
-                                            <div class="flex items-center gap-3">
-                                                <span
-                                                    class="text-sm font-bold text-brand-700">${{ number_format($product->price, 2) }}</span>
-                                                <form method="POST" action="{{ route('cart.add') }}">
-                                                    @csrf
-                                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                                    <button type="submit"
-                                                        class="px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg transition-colors">
-                                                        + Cart
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @else
-                                <p class="text-xs text-gray-400 mt-3">No products available yet.</p>
+                            <p class="text-xs font-bold text-kid-red uppercase tracking-widest mb-1">Artist</p>
+                            <p class="text-base font-bold text-kid-slate">{{ $artwork->creator_name }}</p>
+                            @if($artwork->description)
+                                <p class="text-gray-500 text-sm leading-relaxed mt-2 line-clamp-2">{{ $artwork->description }}</p>
                             @endif
                         </div>
                     </div>
