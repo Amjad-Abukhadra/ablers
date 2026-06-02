@@ -18,13 +18,23 @@
     .scroll-slide-right.is-visible { opacity: 1; transform: translateX(0); }
 
     .typing-cursor::after {
-        content: '|';
-        animation: blink 1s step-end infinite;
-        font-weight: normal;
+        content: '';
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background-image: url('/logo/cursorr.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: bottom left;
+        vertical-align: bottom;
+        margin-left: 4px;
+        margin-bottom: -10px;
+        transform-origin: bottom left;
+        animation: writing 0.1s infinite alternate;
     }
-    @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
+    @keyframes writing {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(-4px) rotate(-15deg); }
     }
 </style>
 
